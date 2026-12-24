@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1f3a">
+
+    <title>Victor Ivara Computer Science Final Year Project</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+
+    <!-- Authentication Screen -->
+    <section id="loginScreen" class="login-screen">
+        <div class="login-card">
+
+            <h1>Victor Ivara Computer Science Final Year Project</h1>
+            <p>Nou231111796 Inventory Management System</p>
+
+            <h2>Account Login</h2>
+
+            <form id="loginForm">
+
+                <label for="loginEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" id="loginButton">
+                    Sign In
+                </button>
+
+                <p id="loginMessage" role="alert"></p>
+
+            </form>
+
+        </div>
+        </section>
+
+    <!-- Main Inventory Application -->
+    <main class="container" id="appContainer">
+
+    <header class="app-header">
+    <h1>Victor Ivara Computer Science Final Year Project</h1>
+    <p class="subtitle">Nou231111796 Inventory Management System</p>
+
+    <div class="account-controls">
+        <span id="loggedInUser"></span>
+        <button type="button" id="logoutButton">Logout</button>
+    </div>
+</header>
+
+        <section class="dashboard" aria-label="Inventory summary">
+
+    <article class="card">
+        <h2 id="totalProducts">0</h2>
+        <p>Products</p>
+    </article>
+
+    <article class="card">
+        <h2 id="totalStock">0</h2>
+        <p>Total Stock</p>
+    </article>
+
+    <article class="card">
+        <h2 id="totalSales">₦0</h2>
+        <p>Today's Sales</p>
+    </article>
+
+    <article class="card">
+        <h2 id="lowStockCount">0</h2>
+        <p>Low-Stock Items</p>
+    </article>
+
+</section>
+<section class="form-section">
+    <h2>Database Backup & Restore</h2>
+
+    <button type="button" id="backupButton">
+        Backup Database
+    </button>
+
+    <button type="button" id="restoreButton">
+        Restore Database
+    </button>
+
+    <input
+        type="file"
+        id="restoreFile"
+        accept=".json,application/json"
+        hidden
+    >
+
+    <p id="backupMessage" role="status"></p>
+</section>
+<section class="inventory-section" id="lowStockSection">
+    <h2>Low-Stock Alerts</h2>
+    <p>Products with 2 units or fewer remaining.</p>
+
+    <ul id="lowStockList">
+        <li>No low-stock products.</li>
+    </ul>
+</section>
+        <section class="form-section">
+            <h2>Register Product</h2>
+
+            <form id="productForm">
+                <label for="productName">Product Name</label>
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="e.g. Oraimo Power Bank"
+                    required
+                >
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Power Bank">Power Bank</option>
+                    <option value="Chargers">Chargers</option>
+                    <option value="Cords">Cords</option>
+                    <option value="Adapters">Adapters</option>
+                    <option value="Android Phones">Android Phones</option>
+                    <option value="iOS Phones">iOS Phones</option>
+                    <option value="Laptops">Laptops</option>
+                    <option value="Earphones">Earphones</option>
+                    <option value="Button Phones">Button Phones</option>
+                    <option value="Smart Watches">Smart Watches</option>
+                    <option value="Headphones">Headphones</option>
+                    <option value="Lights">Lights</option>
+                    <option value="Speaker">Speaker</option>
+                    <option value="Protection & Utility">Protection & Utility</option>
+                    <option value="Mini Fan">Mini Fan</option>
+                    <option value="Tripod">Tripod</option>
+                    <option value="Mini Mic">Mini Mic</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+                <label for="quantity">Opening Stock</label>
+                <input
+                    type="number"
+                    id="quantity"
+                    min="1"
+                    step="1"
+                    placeholder="e.g. 10"
+                    required
+                >
+
+                <label for="sellingPrice">Selling Price (₦)</label>
+                <input
+                    type="number"
+                    id="sellingPrice"
+                    min="0"
+                    step="0.01"
+                    placeholder="e.g. 15000"
+                    required
+                >
+
+                <button type="submit">Register Product</button>
+            </form>
+        </section>
+<section class="form-section">
+    <h2>Record Sale</h2>
+
+    <form id="salesForm">
+        <label for="saleProduct">Product</label>
+        <select id="saleProduct" required>
+            <option value="">Select Product</option>
+        </select>
+
+        <label for="saleQuantity">Quantity Sold</label>
+        <input
+            type="number"
+            id="saleQuantity"
+            min="1"
+            step="1"
+            placeholder="Enter quantity sold"
+            required
+        >
+
+        <label for="saleUnitPrice">Selling Price per Unit (₦)</label>
+        <input
+            type="number"
+            id="saleUnitPrice"
+            min="0"
+            step="0.01"
+            placeholder="Enter selling price"
+            required
+        >
+
+        <p>
+            Estimated Total:
+            <strong id="saleTotal">₦0.00</strong>
+        </p>
+
+        <label for="saleNote">Note (optional)</label>
+        <input
+            type="text"
+            id="saleNote"
+            maxlength="200"
+            placeholder="e.g. Counter sale"
+        >
+
+        <button type="submit">Complete Sale</button>
+        <p id="saleMessage" role="status"></p>
+    </form>
+</section>
+        <section class="form-section">
+            <h2>Record Stock Movement</h2>
+
+            <form id="stockMovementForm">
+                <label for="movementProduct">Product</label>
+                <select id="movementProduct" required>
+                    <option value="">Select Product</option>
+            
+                </select>
+
+                <label for="movementType">Movement Type</label>
+                <select id="movementType" required>
+                    <option value="">Select Movement</option>
+                    <option value="Stock_In">Stock In — Received</option>
+                    <option value="Stock_Out">Stock Out — Sold/Removed</option>
+                </select>
+
+                <label for="movementQuantity">Quantity</label>
+                <input
+                    type="number"
+                    id="movementQuantity"
+                    min="1"
+                    step="1"
+                    placeholder="Enter quantity"
+                    required
+                >
+
+                <label for="movementNote">Note (optional)</label>
+                <input
+                    type="text"
+                    id="movementNote"
+                    maxlength="200"
+                    placeholder="e.g. Supplier delivery or sale"
+                >
+
+                <button type="submit">Record Movement</button>
+            </form>
+        </section>
+
+        <section class="inventory-section">
+            <h2>Current Inventory</h2>
+
+            <label for="inventorySearch">Search products</label>
+            <input
+                type="search"
+                id="inventorySearch"
+                placeholder="Search by product or category"
+            >
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Selling Price</th>\n                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTable"></tbody>
+                </table>
+            </div>
+            <p id="inventoryMessage" role="status"></p>
+        </section>
+
+        <dialog id="editProductDialog" class="edit-product-dialog">
+            <form id="editProductForm">
+                <h2>Edit Product Details</h2>
+                <input type="hidden" id="editProductId">
+                <label for="editProductName">Product name</label>
+                <input id="editProductName" type="text" required maxlength="150">
+                <label for="editProductCategory">Category</label>
+                <select id="editProductCategory" required>
+                    <option value="">Select category</option>
+                    <option>Power Bank</option><option>Chargers</option><option>Cords</option>
+                    <option>Adapters</option><option>Android Phones</option><option>iOS Phones</option>
+                    <option>Laptops</option><option>Earphones</option><option>Button Phones</option>
+                    <option>Smart Watches</option><option>Headphones</option><option>Lights</option>
+                    <option>Speaker</option><option>Protection & Utility</option><option>Mini Fan</option>
+                    <option>Tripod</option><option>Mini Mic</option><option>Other</option>
+                </select>
+                <label for="editProductSellingPrice">Selling price (₦)</label>
+                <input id="editProductSellingPrice" type="number" min="0" step="0.01" required>
+                <p class="edit-product-note">Editing product details does not change stock quantity or past transactions.</p>
+                <div class="edit-product-actions">
+                    <button type="button" id="cancelProductEdit">Cancel</button>
+                    <button type="submit" id="saveProductEdit">Save changes</button>
+                </div>
+            </form>
+        </dialog>
+
+        <section class="inventory-section">
+            <h2>Transaction History</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Sale Amount</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionTable"></tbody>
+                </table>
+            </div>
+
+            <p id="transactionMessage" role="status"></p>
+        </section>
+    </main>
+    <!-- Staff Invitation Password Setup -->
+<section id="passwordSetupScreen" class="login-screen" style="display: none;">
+    <div class="login-card">
+
+        <h1>Victor Ivara Computer Science Final Year Project</h1>
+        <p>Staff Account Setup</p>
+
+        <h2>Create Your Password</h2>
+
+        <form id="passwordSetupForm">
+
+            <label for="newPassword">New Password</label>
+            <input
+                type="password"
+                id="newPassword"
+                placeholder="Enter your new password"
+                minlength="8"
+                required
+            >
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm your new password"
+                minlength="8"
+                required
+            >
+
+            <button type="submit" id="savePasswordButton">
+                Create Password
+            </button>
+
+            <p id="passwordSetupMessage" role="alert"></p>
+
+        </form>
+
+    </div>
+</section>
+<!-- END STAFF INVITATION PASSWORD SETUP -->
+ 
+<!-- STAFF MANAGEMENT SECTION -->
+<section
+    class="section-card"
+    id="staffManagementSection"
+    style="display: none;"
+>
+
+    <h2>Staff Management</h2>
+
+    <p>Invite employees and assign their access levels.</p>
+
+    <form id="staffInviteForm">
+
+        <div class="form-group">
+            <label for="staffEmail">Staff Email Address</label>
+            <input
+                type="email"
+                id="staffEmail"
+                placeholder="Enter staff email"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="staffRole">Staff Role</label>
+
+            <select id="staffRole" required>
+                <option value="">Select staff role</option>
+                <option value="manager">Manager</option>
+                <option value="sales_staff">Sales Staff</option>
+            </select>
+        </div>
+
+        <button type="submit" id="inviteStaffButton">
+            Send Invitation
+        </button>
+
+        <p id="staffInviteMessage" aria-live="polite"></p>
+
+    </form>
+
+    <hr>
+
+    <h3>Store Members</h3>
+
+    <div id="staffList">
+        <p>Staff members will appear here.</p>
+    </div>
+
+</section>
+<!-- END STAFF MANAGEMENT SECTION -->
+
+ <!-- Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Supabase configuration -->
+<script src="supabase-config.js"></script>
+
+<!-- Inventory application -->
+<script src="app.js"></script>
+
+<!-- Authentication -->
+<script src="auth.js"></script>
+
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+           navigator.serviceWorker.register("./service-worker.js", {
+    updateViaCache: "none"
+})
+                .then((registration) => {
+                    console.log("Nou231111796 service worker registered:", registration.scope);
+                })
+                .catch((error) => {
+                    console.error("Service worker registration failed:", error);
+                });
+        });
+    }
+</script>
+
+</body>
+</html>

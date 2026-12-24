@@ -1,0 +1,243 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 16px;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #475569;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.form-section,
+.inventory-section {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input,
+select,
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button {
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.inventory-section {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+th {
+    background: #f8fafc;
+}
+
+.delete-button {
+    background: #b91c1c;
+    padding: 8px 12px;
+    width: auto;
+}
+
+.delete-button:hover {
+    background: #991b1b;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .form-section,
+    .inventory-section {
+        padding: 14px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+#inventorySearch {
+    max-width: 100%;
+}
+
+#inventoryMessage,
+#transactionMessage {
+    color: #475569;
+    font-size: 14px;
+}
+
+.app-header {
+    padding: 10px 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+/* Authentication Screen */
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.login-card h1 {
+    text-align: center;
+    font-size: 22px;
+}
+
+.login-card h2 {
+    margin-top: 25px;
+}
+
+.login-card input {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.login-card button {
+    width: 100%;
+}
+
+#loginMessage {
+    margin-top: 12px;
+}
+
+.account-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+/* Authentication visibility */
+#appContainer {
+    display: none;
+}
+
+#loginScreen {
+    display: flex;
+}
+/* Staff Management: hidden by default */
+#staffManagementSection {
+    display: none;
+}
+/* Owner-only product editing */
+.edit-product-dialog {
+    width: min(92vw, 440px);
+    border: 0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 16px 48px rgba(15, 23, 42, .25);
+}
+.edit-product-dialog::backdrop { background: rgba(15, 23, 42, .55); }
+.edit-product-dialog form { display: grid; gap: 10px; }
+.edit-product-dialog h2 { margin: 0 0 8px; }
+.edit-product-dialog input,
+.edit-product-dialog select { width: 100%; padding: 10px; }
+.edit-product-note { color: #475569; font-size: 13px; }
+.edit-product-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.edit-product-button { padding: 6px 12px; cursor: pointer; }
