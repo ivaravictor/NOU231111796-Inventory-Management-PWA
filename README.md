@@ -125,7 +125,7 @@ The following functionality was successfully verified:
 | User login | Passed |
 | Product registration | Passed |
 | Stock-in transaction | Passed |
-| Stock-out transaction | Passed after troubleshooting |
+| Stock-out transaction | Passed |
 | Inventory transaction history | Verified |
 | Low-stock warning | Verified |
 
@@ -143,7 +143,7 @@ The following functionality was successfully verified:
 Potential areas for further development include:
 
 - Improving offline-to-cloud data synchronization.
-- Completing and validating staff invitation functionality.
+- Validating staff invitation functionality.
 - Expanding inventory reporting and analytics.
 - Improving automated application testing.
 - Enhancing application security and performance.
